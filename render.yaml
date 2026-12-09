@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: api-quest
+    runtime: python
+    buildCommand: pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py collectstatic --noinput
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 1
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: "False"
+      - key: JWT_SECRET
+        value: desent-secret-key
+      - key: PYTHON_VERSION
+        value: "3.12.0"
